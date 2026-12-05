@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>プロンプト集｜AI時短じっけん室</title>
+<meta name="description" content="AI時短じっけん室（@ai.jitan.jikken）が投稿で紹介した、コピペで使える仕事時短プロンプト集です。">
+<style>
+:root { --bg:#0d1b3e; --card:#16294f; --teal:#00b2b2; --orange:#ff8c00; --text:#ffffff; --sub:#c8d6eb;}
+* { box-sizing: border-box;}
+body { margin:0; font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; background: var(--bg); color: var(--text); line-height: 1.7;}
+.wrap { max-width: 720px; margin: 0 auto; padding: 24px 16px 64px;}
+header { text-align: center; padding: 24px 0 8px;}
+header h1 { font-size: 1.5rem; margin: 0 0 8px;}
+header p { color: var(--sub); font-size: 0.9rem; margin: 0;}
+.badge { display: inline-block; background: var(--teal); color: #fff; border-radius: 999px; padding: 2px 14px; font-size: 0.8rem; font-weight: bold; margin-bottom: 12px;}
+section.prompt { background: var(--card); border-radius: 16px; padding: 20px; margin-top: 24px;}
+section.prompt h2 { font-size: 1.1rem; margin: 0 0 4px;}
+section.prompt.desc { color: var(--sub); font-size: 0.88rem; margin: 0 0 12px;}
+pre { background: #0a1430; border-radius: 10px; padding: 14px; white-space: pre-wrap; word-break: break-all; font-size: 0.9rem; margin: 0 0 12px;}
+button.copy { background: var(--orange); color: #fff; border: none; border-radius: 999px; padding: 10px 22px; font-size: 0.95rem; font-weight: bold; cursor: pointer; width: 100%;}
+button.copy.done { background: var(--teal);}
+footer { text-align: center; color: var(--sub); font-size: 0.8rem; margin-top: 40px;}
+footer a { color: var(--teal);}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<span class="badge">AI時短じっけん室</span>
+<h1>コピペで使えるプロンプト集</h1>
+<p>Instagram（@ai.jitan.jikken）の投稿で紹介した指示文の全文です。<br>ボタン1つでコピーできます。</p>
+</header>
+
+<section class="prompt">
+<h2>① 日程変更メールの下書き</h2>
+<p class="desc">材料を4つ埋めるだけ。勝手な補完を防ぐ一文がポイントです。</p>
+<pre id="p1">以下の材料から、取引先への日程変更をお願いするビジネスメールの下書きを作ってください。丁寧な敬語で、200〜300字程度。材料に無いことは書かないでください。
+
+相手：
+元の日程：
+変更希望：
+理由：</pre>
+<button class="copy" data-target="p1">このプロンプトをコピー</button>
+</section>
+
+<section class="prompt">
+<h2>② 資料の構成案づくり</h2>
+<p class="desc">白紙で悩む前に、叩き台を作らせるための指示文です。</p>
+<pre id="p2">以下の目的と材料から、プレゼン資料の構成案を作ってください。スライドごとに「タイトル」と「要点（3つまで）」を出してください。材料に無い数字や実績は書かないでください。
+
+</pre>
+<button class="copy" data-target="p2">このプロンプトをコピー</button>
+</section>
+
+<section class="prompt">
+<h2>③ 長い文章の要約</h2>
+<p class="desc">出力を3つに分けるのがミソ。「要約して」だけでは欲しい形になりません。</p>
+<pre id="p3">以下の文章を要約してください。①結論（1行）②重要な点（箇条書き3つまで）③自分がやるべきこと（あれば）の3つに分けて。文章に無いことは書かないでください。
+</pre>
+<button class="copy" data-target="p3">このプロンプトをコピー</button>
+</section>
+
+<footer>
+<p>運営：AI時短じっけん室（<a href="https://www.instagram.com/ai.jitan.jikken/">@ai.jitan.jikken</a>）<br>
+投稿で紹介したプロンプトは、このページに順次追加していきます。</p>
+</footer>
+</div>
+<script>
+document.querySelectorAll('button.copy').forEach(function (btn) {
+btn.addEventListener('click', function () {
+var text = document.getElementById(btn.dataset.target).innerText;
+var done = function () {
+btn.textContent = 'コピーしました';
+btn.classList.add('done');
+setTimeout(function () { btn.textContent = 'このプロンプトをコピー'; btn.classList.remove('done');}, 2000);
+};
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(text).then(done).catch(function () { fallback();});
+} else { fallback();}
+function fallback() {
+var ta = document.createElement('textarea');
+ta.value = text; document.body.appendChild(ta); ta.select();
+try { document.execCommand('copy'); done();} catch (e) {}
+document.body.removeChild(ta);
+}
+});
+});
+</script>
+</body>
+</html>
